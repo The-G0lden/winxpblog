@@ -13,7 +13,9 @@ let sections = {
         ui: "grid",
         notes: {
             "php伪协议": "php-wrapper.md",
-            "无回显RCE": "N-RCE.md"
+            "无回显RCE": "N-RCE.md",
+            "正则表达式": "正则表达式.md",
+            "XSS":"XSS.md"
         }
     },
     "漏洞复现记录":{
@@ -78,6 +80,32 @@ function renderMarkdown(text, container, base) {
     FIRE.textContent="BONFIRE LIT";
     FIRE.className="fire";
     container.appendChild(FIRE);
+    let heads = container.querySelectorAll('h2, h3');
+    if (heads.length > 1) {
+        let uid = 'toc' + Date.now();
+        let toc = '<ul>';
+        heads.forEach(function (h, i) {
+            h.id = uid + '-' + i;
+            toc += '<li class="toc-' + h.tagName.toLowerCase() + '">' +
+                       '<a href="#' + h.id + '">' + h.textContent + '</a>' +
+                   '</li>';
+        });
+        toc += '</ul>';
+
+        let nav = document.createElement('nav');
+        nav.className = 'note-slip collapsed';
+        nav.innerHTML = toc;
+
+        let btn = document.createElement('div');
+        btn.className = 'slip-btn';
+        btn.textContent = '≡';
+        btn.onclick = function () {
+            nav.classList.toggle('collapsed');
+        };
+        nav.insertBefore(btn, nav.firstChild);
+
+        container.closest('.window').appendChild(nav);
+    }
     fitWindow(container.closest('.window'));
 }
 

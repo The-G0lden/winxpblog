@@ -95,7 +95,7 @@ body {
     border: 2px solid;
     border-color: #ffffff #808080 #808080 #ffffff;
     border-radius: 8px 8px 0 0;
-    overflow: hidden;
+    overflow: visible;
 
     display: flex;
     flex-direction: column;
@@ -113,6 +113,8 @@ body {
     justify-content: space-between;
     align-items: center;
     cursor: move;
+
+    border-radius: 8px 8px 0 0;
 }
 
 .btns {
@@ -445,3 +447,53 @@ body {
     }
     body { touch-action: manipulation; }
 }
+
+.toc-h3 { margin-left: 16px !important; }
+
+.note-slip {
+    position: absolute;
+    right: 100%;
+    margin-right: 8px;
+    top: 34px;
+    width: 150px;
+    max-height: 70vh;
+    overflow: auto;
+    border: 1px solid #808080;
+    background: #ffffe1;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+    padding: 6px 8px;
+    font-size: 13px;
+}
+
+.note-slip li { margin: 2px 0; }
+
+.note-slip {
+    position: absolute;
+    right: 100%;
+    margin-right: 2px;
+    top: 34px;
+    width: 150px;
+    max-height: 70vh;
+    overflow: auto;
+    border: 1px solid #808080;
+    background: #ffffe1;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+    padding: 6px 8px;
+    font-size: 13px;
+}
+.slip-btn {
+    cursor: pointer;
+    font-weight: bold;
+    user-select: none;
+}
+.note-slip.collapsed {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.note-slip.collapsed ul { display: none; }
+.note-slip li { margin: 2px 0; }
