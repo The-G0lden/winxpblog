@@ -15,7 +15,9 @@ let sections = {
             "php伪协议": "php-wrapper.md",
             "无回显RCE": "N-RCE.md",
             "正则表达式": "正则表达式.md",
-            "XSS":"XSS.md"
+            "XSS":"XSS.md",
+            "http走私":"http-smuggle.md",
+            "序列化与反序列化":"序列化与反序列化.md"
         }
     },
     "漏洞复现记录":{
@@ -45,7 +47,29 @@ function renderMarkdown(text, container, base) {
     container.querySelectorAll('pre code').forEach(function (code) {
         hljs.highlightElement(code);
     });
+    /* Obsidian 的 > [!warning] 到这儿已经是普通引用块，需要重建成 callout */
+    container.querySelectorAll('blockquote').forEach(function (bq) {
+        const p = bq.firstElementChild;
+        if (!p || p.tagName !== 'P') return;
+        const node = p.firstChild;
+        if (!node || node.nodeType !== 3 || !node.data.startsWith('[!')) return;
 
+        const close = node.data.indexOf(']');
+        if (close < 0) return;
+        const type = node.data.slice(2, close).toLowerCase();
+
+        node.data = node.data.slice(close + 1);   // 标记只用来取类型，别留在正文里
+        if (!p.textContent.trim()) p.remove();
+
+        const box = document.createElement('div');
+        box.className = 'callout callout-' + type;
+        const head = document.createElement('div');
+        head.className = 'callout-title';
+        head.textContent = type;
+        box.appendChild(head);
+        while (bq.firstChild) box.appendChild(bq.firstChild);
+        bq.replaceWith(box);
+    });
     container.querySelectorAll('img').forEach(function (img) {
         let alt = img.getAttribute('alt');
         if (alt && /^\d+$/.test(alt)) {

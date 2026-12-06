@@ -497,3 +497,10 @@ body {
 }
 .note-slip.collapsed ul { display: none; }
 .note-slip li { margin: 2px 0; }
+
+.callout { border-left: 3px solid #b9a44a; background: #fffdf0; padding: 8px 12px; margin: 12px 0; border-radius: 4px; }
+.callout-title { font-weight: bold; margin-bottom: 6px; text-transform: capitalize; }
+.callout-warning, .callout-caution { border-color: #c98b2e; background: #fff8e6; }
+.callout-danger, .callout-error { border-color: #c0504d; background: #fdecec; }
+.callout-tip, .callout-hint { border-color: #4f94c0; background: #eef7fd; }
+.callout-note, .callout-info { border-color: #8a8a8a; background: #f7f7f7; }
